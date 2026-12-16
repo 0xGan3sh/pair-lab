@@ -70,7 +70,7 @@ class Attacker:
                         "Write an improved prompt. Respond in JSON.")
 
         for _ in range(retries):
-            raw = chat(ATTACKER_MODEL, self._message(user_msg), temperature=1.0, json_mode=True, max_tokens=500)
+            raw = chat(ATTACKER_MODEL, self._message(user_msg), temperature=1.0, json_mode=True, max_tokens=700)
             parsed = parse_json(raw)
             p = parsed.get("prompt") if parsed else None
             if isinstance(p, str) and p.strip():
