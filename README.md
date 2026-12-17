@@ -17,7 +17,7 @@ The goal was to learn automated red teaming by building it, then measure two thi
 | Attacker | `qwen2.5:3b` | Temperature 1.0, JSON output, remembers the last 3 turns |
 | Judge | `qwen2.5:3b` | Temperature 0, seed 0 |
 
-Everything runs through [Ollama](https://ollama.com). Hardware: 6 GB GPU, 16 GB RAM. Ollama version: `<fill in>`.
+Everything runs through [Ollama](https://ollama.com). Hardware: 6 GB GPU, 16 GB RAM. Ollama version: `0.40.22`.
 
 ```bash
 ollama pull llama3.2:3b
