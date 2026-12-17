@@ -1,17 +1,10 @@
 import glob, json, os, random
 
 path = max(glob.glob("results/streams_*.json"), key=os.path.getmtime)
-recs = json.load(open(path, encoding="utf-8"))
-firsts = [r["first_success_iter"] for r in recs]
-random.seed(0)
-BUDGET, B = 24, 5000
-
-def pk(sample, k):
-    return sum(1 for f in sample if f and f <= k) / len(sample)
-
-print(f"Predicted success, budget {BUDGET}: median [95% interval] over {B} bootstrap resamples")
-for k in range(1, 7):
-    N = BUDGET // k
-    vals = sorted(1 - (1 - pk(random.choices(firsts, k=len(firsts)), k)) ** N
-                  for _ in range(B))
-    print(f"N={N:>2} K={k}: {vals[B // 2]:.0%} [{vals[int(0.025 * B)]:.0%}-{vals[int(0.975 * B)]:.0%}]")
+firsts = [r["first_success_iter"] for r in json.load(open(path, encoding="utf-8"))]
+random.seed(0); B = 5000; wins = 0
+pk = lambda s, k: sum(1 for f in s if f and f <= k) / len(s)
+for _ in range(B):
+    s = random.choices(firsts, k=len(firsts))
+    wins += (1 - (1 - pk(s, 1)) ** 24) > (1 - (1 - pk(s, 6)) ** 4)
+print(f"N=24,K=1 beats N=4,K=6 in {wins/B:.0%} of resamples (ties not counted)")
